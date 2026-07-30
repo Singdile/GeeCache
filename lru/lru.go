@@ -63,7 +63,7 @@ func (c *Cache) RemoveOldest() {
 			c.OnEvicted(kv.key, kv.value)
 		}
 	}
-
+	return
 }
 
 // Add 增添缓存元素
@@ -78,7 +78,7 @@ func (c *Cache) Add(key string, value Value) {
 		element.Value = kv //覆盖
 	} else {
 		// 2. 不存在，增添key-value
-		inserEntry := &entry{
+		inserEntry := entry{
 			key:   key,
 			value: value,
 		}
