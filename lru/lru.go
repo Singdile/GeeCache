@@ -63,7 +63,6 @@ func (c *Cache) RemoveOldest() {
 			c.OnEvicted(kv.key, kv.value)
 		}
 	}
-	return
 }
 
 // Add 增添缓存元素
