@@ -1,3 +1,4 @@
+// Package geecache 负责与外部交互，控制缓存存储和获取的主流程
 package geecache
 
 import (
@@ -6,13 +7,11 @@ import (
 	"sync"
 )
 
-// 负责与外部交互，控制缓存存储和获取的主流程
-
 // 当缓存不存在的时候，应该从数据源获取数据并添加到缓存中。但是我们不应该自己实现各种各样的数据源配置。所以设计一个回调函数，让用户自己实现调用该函数，获取源数据的操作。
 
 // Getter 定义接口
 type Getter interface {
-	Get(key string) ([]byte, error) //回调函数
+	Get(key string) ([]byte, error) //回调函数,获取二进制的源数据
 }
 
 // GetterFunc 函数类型
@@ -33,7 +32,7 @@ type Group struct {
 
 var (
 	mu     sync.RWMutex              //读写互斥锁; 读读不互斥;读写互斥;写写互斥
-	groups = make(map[string]*Group) //存储所有的group
+	groups = make(map[string]*Group) //全局变量，保存所有的group
 )
 
 // NewGroup 实例化一个Group
